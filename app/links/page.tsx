@@ -1,7 +1,64 @@
-const Links = () => {
-  return (
-    <div>Links</div>
-  )
-}
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { links } from "@/lib/links";
 
-export default Links
+
+export default function Links() {
+  return (
+    <main className="relative min-h-screen w-full overflow-hidden bg-black">
+      {/* BACKGROUND */}
+      <div className="absolute inset-0 z-0">
+        {/* background goes here */}
+      </div>
+        {/* CONTENT */}
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col items-center px-4 py-12 sm:py-16">
+        
+        {/* Profile picture */}
+        <div className="relative h-24 w-24 overflow-hidden rounded-full border border-white/10 sm:h-28 sm:w-28">
+          <Image
+            src="/profile.webp"
+            alt="Jugin"
+            fill
+            sizes="(max-width: 768px) 96px, 112px"
+            className="object-cover"
+            priority
+          />
+        </div>
+
+        {/* Heading */}
+        <h1 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
+          Jugin
+        </h1>
+
+        {/* Description */}
+        <p className="mt-1 text-sm text-zinc-400 sm:text-base">
+          Streamer | Developer | Angler
+        </p>
+
+        {/* Links list */}
+        <div className="mt-8 flex w-full flex-col gap-3">
+          {links.map((link) => (
+            <Button
+              nativeButton={false}
+              key={link.label}
+              variant="outline"
+              className="relative h-auto w-full justify-center border-white/10 bg-white/5 py-3 text-white hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150"
+              render={
+                <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {/* Icon */}
+                <span className="absolute left-4 flex items-center">
+                  {/* put icon here */}
+                </span>
+
+                {/* Label */}
+                <span className="text-sm font-medium">{link.label}</span>
+               </a>
+              }
+            >
+            </Button>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
