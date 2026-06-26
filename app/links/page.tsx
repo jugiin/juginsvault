@@ -1,7 +1,17 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { links } from "@/lib/links";
+import { SiTwitch, SiYoutube, SiDiscord, SiTiktok, SiInstagram, SiX, SiSoundcloud } from "react-icons/si";
 
+const ICON_MAP = {
+  SiTwitch,
+  SiYoutube,
+  SiDiscord,
+  SiTiktok,
+  SiInstagram,
+  SiX,
+  SiSoundcloud,
+};
 
 export default function Links() {
   return (
@@ -37,26 +47,27 @@ export default function Links() {
 
         {/* Links list */}
         <div className="mt-8 flex w-full flex-col gap-3">
-          {links.map((link) => (
-            <Button
-              nativeButton={false}
-              key={link.label}
-              variant="outline"
-              className="relative h-auto w-full justify-center border-white/10 bg-white/5 py-3 text-white hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150"
-              render={
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                {/* Icon */}
-                <span className="absolute left-4 flex items-center">
-                  {/* put icon here */}
-                </span>
+          {links.map((link) => {
+            const Icon = ICON_MAP[link.icon as keyof typeof ICON_MAP];
 
-                {/* Label */}
-                <span className="text-sm font-medium">{link.label}</span>
-               </a>
-              }
-            >
-            </Button>
-          ))}
+            return (
+              <Button
+                nativeButton={false}
+                key={link.label}
+                variant="outline"
+                className="relative h-auto w-full justify-center border-white/10 bg-white/5 py-3 text-white hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-150"
+                render={
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    <span className="absolute left-4 flex items-center">
+                      {Icon && <Icon className="h-5 w-5" />}
+                    </span>
+                    <span className="text-sm font-medium">{link.label}</span>
+                  </a>
+                }
+              >
+              </Button>
+            );
+          })}
         </div>
       </div>
     </main>
