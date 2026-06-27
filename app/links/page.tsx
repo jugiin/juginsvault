@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { links } from "@/lib/links";
 import { SiTwitch, SiYoutube, SiDiscord, SiTiktok, SiInstagram, SiX, SiSoundcloud } from "react-icons/si";
+import { GridScan } from '@/components/GridScan';
 
 const ICON_MAP = {
   SiTwitch,
@@ -18,7 +19,24 @@ export default function Links() {
     <main className="relative min-h-screen w-full overflow-hidden bg-black">
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0">
-        {/* background goes here */}
+        <GridScan
+          sensitivity={0.5}
+          lineThickness={2.5}
+          linesColor="#44e82e"
+          scanColor="#FF9FFC"
+          scanOpacity={0.5}
+          gridScale={0.11}
+          lineStyle="solid"
+          lineJitter={0.07}
+          scanDirection="pingpong"
+          noiseIntensity={0}
+          scanGlow={0.8}
+          scanSoftness={2}
+          scanDuration={3.5}
+          scanDelay={2}
+          scanOnClick={false}
+          enableGyro={true}
+        />
       </div>
         {/* CONTENT */}
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col items-center px-4 py-12 sm:py-16">
