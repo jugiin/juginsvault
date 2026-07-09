@@ -29,6 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable)}
+      suppressHydrationWarning
     >
       <head>
         <meta name="apple-mobile-web-app-title" content="Jugins Vault" />

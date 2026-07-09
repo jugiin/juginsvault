@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { links } from "@/lib/links";
 import { SiTwitch, SiYoutube, SiDiscord, SiTiktok, SiInstagram, SiX, SiSoundcloud } from "react-icons/si";
 import { GridScan } from '@/components/GridScan';
+import ShareButton  from "@/components/ShareButton";
 
 const ICON_MAP = {
   SiTwitch,
@@ -40,7 +41,7 @@ export default function Links() {
       </div>
         {/* CONTENT */}
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col items-center px-4 py-12 sm:py-16">
-        
+        <ShareButton />
         {/* Profile picture */}
         <div className="relative h-24 w-24 overflow-hidden rounded-full border border-white/10 sm:h-28 sm:w-28">
           <Image
