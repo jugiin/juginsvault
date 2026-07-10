@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { links } from "@/lib/links";
 import { SiTwitch, SiYoutube, SiDiscord, SiTiktok, SiInstagram, SiX, SiSoundcloud } from "react-icons/si";
 import { GridScan } from '@/components/GridScan';
-import ShareButton  from "@/components/ShareButton";
+import ShareButton from "@/components/ShareButton";
 
 const ICON_MAP = {
   SiTwitch,
@@ -41,31 +41,59 @@ export default function Links() {
       </div>
         {/* CONTENT */}
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col items-center px-4 py-12 sm:py-16">
-        <ShareButton />
-        {/* Profile picture */}
-        <div className="relative h-24 w-24 overflow-hidden rounded-full border border-white/10 sm:h-28 sm:w-28">
-          <Image
-            src="/profile.webp"
-            alt="Jugin"
-            fill
-            sizes="(max-width: 768px) 96px, 112px"
-            className="object-cover"
-            priority
-          />
+
+        {/* Profile card */}
+        <div className="relative w-full rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-6 flex flex-col items-center">
+          <ShareButton />
+
+          {/* Profile picture */}
+          <div className="relative h-24 w-24 overflow-hidden rounded-full border border-white/10 sm:h-28 sm:w-28">
+            <Image
+              src="/profile.webp"
+              alt="Jugin"
+              fill
+              sizes="(max-width: 768px) 96px, 112px"
+              className="object-cover"
+              priority
+            />
+          </div>
+
+          {/* Heading */}
+          <h1 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
+            Jugin
+          </h1>
+
+          {/* Description */}
+          <p className="mt-1 text-sm text-zinc-400 sm:text-base">
+            Streamer | Developer | Angler
+          </p>
+
+          {/* Icon row */}
+          <div className="mt-4 flex gap-3">
+            {links
+              .filter((link) =>
+                ["Twitch", "Main Channel", "Discord", "Tiktok"].includes(link.label)
+              )
+              .map((link) => {
+                const Icon = ICON_MAP[link.icon as keyof typeof ICON_MAP];
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors duration-150"
+                  >
+                    {Icon && <Icon className="h-4 w-4" />}
+                  </a>
+                );
+              })}
+          </div>
         </div>
 
-        {/* Heading */}
-        <h1 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
-          Jugin
-        </h1>
-
-        {/* Description */}
-        <p className="mt-1 text-sm text-zinc-400 sm:text-base">
-          Streamer | Developer | Angler
-        </p>
-
         {/* Links list */}
-        <div className="mt-8 flex w-full flex-col gap-3">
+        <div className="mt-4 flex w-full flex-col gap-3">
           {links.map((link) => {
             const Icon = ICON_MAP[link.icon as keyof typeof ICON_MAP];
 
