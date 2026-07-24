@@ -31,5 +31,8 @@ export default function LinksLayout({
 }: {
   children: React.ReactNode;
 }) {
+  <head>
+    <meta name="google-site-verification" content="Eew9uht4j8QzcS1mU0vy8DShpJiNoH0r7kyKmRjwGW4" />
+  </head>
   return children;
 }
