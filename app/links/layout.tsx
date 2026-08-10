@@ -24,6 +24,9 @@ export const metadata: Metadata = {
     description: "All of Jugin's social links in one place.",
     images: ["https://links.juginsvault.com/og-links.png"],
   },
+  verification: {
+    google: "Eew9uht4j8QzcS1mU0vy8DShpJiNoH0r7kyKmRjwGW4",
+  },
 };
 
 export default function LinksLayout({
@@ -31,8 +34,5 @@ export default function LinksLayout({
 }: {
   children: React.ReactNode;
 }) {
-  <head>
-    <meta name="google-site-verification" content="Eew9uht4j8QzcS1mU0vy8DShpJiNoH0r7kyKmRjwGW4" />
-  </head>
   return children;
 }
