@@ -12,8 +12,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: "https://links.juginsvault.com",
       lastModified: new Date(),
       changeFrequency: "monthly",
-      priority: 0.8,
+      priority: 0.7,
     },
-    // add mc.juginsvault.com, shop.juginsvault.com, songs.juginsvault.com here later
+    {
+      url: "https://shop.juginsvault.com",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }
+    // add mc.juginsvault.com, songs.juginsvault.com here later
   ];
 }
