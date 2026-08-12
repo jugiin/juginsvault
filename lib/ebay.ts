@@ -90,7 +90,7 @@ async function getAccessToken(): Promise<string> {
       grant_type: "client_credentials",
       scope: "https://api.ebay.com/oauth/api_scope",
     }),
-    cache: "no-store",
+    next: { revalidate: 3000 },
   });
 
   if (!res.ok) {
