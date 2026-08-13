@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getListings, newest, type EbayListing } from "@/lib/ebay";
 import CategoryTile from "@/components/CategoryTile";
+import ListingCard from "@/components/ListingCard";
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
@@ -94,53 +94,11 @@ export default async function Shop() {
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {recent.map((item) => (
-            <a
+            <ListingCard
               key={item.itemId}
-              href={item.itemWebUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/40 transition-all duration-150 hover:border-white/25 hover:scale-[1.02]"
-            >
-              <div className="relative aspect-square w-full bg-neutral-900">
-                {item.imageUrl && (
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 50vw, 25vw"
-                    className="object-contain"
-                  />
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col gap-1 p-3">
-                <h3 className="line-clamp-2 text-xs font-semibold text-white sm:text-sm">
-                  {item.cardName ?? item.title}
-                </h3>
-
-                {item.set && (
-                  <p className="line-clamp-1 text-xs text-zinc-500">{item.set}</p>
-                )}
-
-                <div className="mt-auto flex items-baseline justify-between pt-2">
-                  <span className="font-bold text-green-400">£{item.price}</span>
-
-                  {item.itemType === "graded" && item.grade && (
-                    <span className="text-xs text-zinc-400">
-                      {item.grader?.split(" (")[0] ?? "Graded"} {item.grade}
-                    </span>
-                  )}
-
-                  {item.itemType === "raw" && item.cardCondition && (
-                    <span className="text-xs text-zinc-400">{item.cardCondition}</span>
-                  )}
-
-                  {item.itemType === "sealed" && (
-                    <span className="text-xs text-zinc-400">Sealed</span>
-                  )}
-                </div>
-              </div>
-            </a>
+              item={item}
+              sizes="(max-width: 640px) 50vw, 25vw"
+            />
           ))}
         </div>
       </section>

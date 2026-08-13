@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
 import type { EbayListing, ItemType } from "@/lib/ebay";
+import ListingCard from "@/components/ListingCard";
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
@@ -37,7 +37,7 @@ export default function ListingsGrid({
   const [sort, setSort] = useState<SortOption>("newest");
   const [type, setType] = useState<ItemType | "all">("all");
 
-  // filter products by category first, then sort.
+   // filter products by category first, then sort.
   const visible = useMemo(() => {
     const filtered =
       type === "all" ? listings : listings.filter((l) => l.itemType === type);
@@ -59,12 +59,11 @@ export default function ListingsGrid({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8">
-
       <h1 className="mb-6 text-center text-3xl font-bold text-white sm:text-4xl">
         {title}
       </h1>
 
-      {/* type filter for cards */}
+      {/* type filter — cards only */}
       {showTypeFilter && (
         <div className="mb-6 flex justify-center gap-2">
           {TYPE_FILTERS.map((f) => (
@@ -116,56 +115,8 @@ export default function ListingsGrid({
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {visible.map((item) => (
-            <a
-              key={item.itemId}
-              href={item.itemWebUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-black/40 transition-all duration-150 hover:border-white/25 hover:scale-[1.02]"
-            >
-              <div className="relative aspect-square w-full bg-neutral-900">
-                {item.imageUrl && (
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-contain"
-                  />
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col gap-1 p-3">
-                <h2 className="line-clamp-2 text-xs font-semibold text-white sm:text-sm">
-                  {item.cardName ?? item.title}
-                </h2>
-
-                {item.set && (
-                  <p className="line-clamp-1 text-xs text-zinc-500">{item.set}</p>
-                )}
-
-                <div className="mt-auto flex items-baseline justify-between pt-2">
-                  <span className="font-bold text-green-400">£{item.price}</span>
-
-                  {item.itemType === "graded" && item.grade && (
-                    <span className="text-xs text-zinc-400">
-                      {item.grader?.split(" (")[0] ?? "Graded"} {item.grade}
-                    </span>
-                  )}
-
-                  {item.itemType === "raw" && item.cardCondition && (
-                    <span className="line-clamp-1 text-xs text-zinc-400">
-                      {item.cardCondition}
-                    </span>
-                  )}
-
-                  {item.itemType === "sealed" && (
-                    <span className="text-xs text-zinc-400">Sealed</span>
-                  )}
-                </div>
-              </div>
-            </a>
+          {visible.map((item, index) => (
+            <ListingCard key={item.itemId} item={item} priority={index < 4} />
           ))}
         </div>
       )}
