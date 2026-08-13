@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getListings, newest, type EbayListing } from "@/lib/ebay";
 import CategoryTile from "@/components/CategoryTile";
 
-
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
 const CATEGORIES = [
@@ -48,15 +47,11 @@ export default async function Shop() {
 
   return (
     <main className="relative min-h-screen w-full bg-neutral-950">
+      {/* BACKGROUND LAYER */}
 
-      {/* HERO LAYER */}
-      <section className="relative flex min-h-[60vh] w-full items-center justify-center overflow-hidden">
-
-        {/* BACKGROUND LAYER */}
-        <div className="absolute inset-0 z-0">
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-3xl px-4 text-center">
+      {/* HERO + CATEGORY TILES */}
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pt-16 pb-12 sm:pt-24">
+        <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
             Jugin&apos;s Vault
           </h1>
@@ -64,11 +59,8 @@ export default async function Shop() {
             Graded &amp; Raw Cards, Sealed Product, Comics, Collectibles — all listed on eBay
           </p>
         </div>
-      </section>
 
-      {/* CATEGORY TILES */}
-      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 py-12">
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-4">
           {CATEGORIES.map((cat) => (
             <CategoryTile key={cat.href} {...cat} />
           ))}
