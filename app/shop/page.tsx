@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getListings, newest, type EbayListing } from "@/lib/ebay";
 import CategoryTile from "@/components/CategoryTile";
 
-export const revalidate = 3600; // refetch from eBay at most once an hour
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
@@ -66,7 +65,7 @@ export default async function Shop() {
             Jugin&apos;s Vault
           </h1>
           <p className="mt-4 text-sm text-zinc-400 sm:text-lg">
-            Graded &amp; Raw Cards, Sealed Product, Comics, Collectibles - all listed on eBay
+            Graded &amp; Raw Cards, Sealed Product, Comics, Collectibles — all listed on eBay
           </p>
         </div>
       </section>

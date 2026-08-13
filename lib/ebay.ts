@@ -1,6 +1,7 @@
 const EBAY_TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token";
 const EBAY_SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search";
 const EBAY_ITEM_URL = "https://api.ebay.com/buy/browse/v1/item";
+import { cacheLife } from "next/cache";
 
 // ebay store categories, set manually on each listing.
 export type StoreCategory =
@@ -90,7 +91,6 @@ async function getAccessToken(): Promise<string> {
       grant_type: "client_credentials",
       scope: "https://api.ebay.com/oauth/api_scope",
     }),
-    next: { revalidate: 3000 },
   });
 
   if (!res.ok) {
@@ -199,6 +199,8 @@ async function getItemDetail(
 // A function that firstly fetches all of the seller's active listings. 
 // Then uses the ID of each item to fetch details for each listing. 
 export async function getListings(): Promise<EbayListing[]> {
+  'use cache'
+  cacheLife('hours')
   const seller = process.env.EBAY_SELLER_USERNAME;
   if (!seller) throw new Error("Missing EBAY_SELLER_USERNAME in environment");
 
