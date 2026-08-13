@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getListings, newest, type EbayListing } from "@/lib/ebay";
 import CategoryTile from "@/components/CategoryTile";
 import ListingCard from "@/components/ListingCard";
+import Aurora from "@/components/Aurora";
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
@@ -48,19 +49,30 @@ export default async function Shop() {
   return (
     <main className="relative min-h-screen w-full bg-neutral-950">
       {/* BACKGROUND LAYER */}
-
+      <div className="fixed inset-0 z-0">
+        <Aurora
+          colorStops={["#4ef233", "#ff32fd", "#66f9f7"]}
+          blend={1}
+          amplitude={0.5}
+          speed={0.5}
+        />
+      </div>
       {/* HERO + CATEGORY TILES */}
-      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pt-16 pb-12 sm:pt-24">
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pt-20 pb-12 sm:pt-32">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
+          <h1 className="text-5xl font-bold tracking-tight text-white sm:text-7xl">
             Jugin&apos;s Vault
           </h1>
-          <p className="mt-4 text-sm text-zinc-400 sm:text-lg">
+          <p className="mt-5 text-sm text-zinc-400 sm:mt-6 sm:text-lg">
             Graded &amp; Raw Cards, Sealed Product, Comics, Collectibles — all listed on eBay
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-4">
+        <h2 className="mt-12 text-center text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 sm:mt-16 sm:text-sm">
+          shop by category
+        </h2>
+
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-4">
           {CATEGORIES.map((cat) => (
             <CategoryTile key={cat.href} {...cat} />
           ))}
