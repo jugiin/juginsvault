@@ -9,6 +9,21 @@ interface ListingCardProps {
   priority?: boolean;
 }
 
+// Pulls the short form out of a grader name, e.g. "Ace Grading (Ace)" becomes "Ace".
+function shortGrader(grader: string): string {
+  return grader.match(/\(([^)]+)\)/)?.[1] ?? grader;
+}
+
+// Shortens ebays condition wording to the abbreviation collectors use.
+function shortCondition(condition: string): string | null {
+  const c = condition.toLowerCase();
+  if (c.startsWith("near mint")) return "NM";
+  if (c.startsWith("lightly played")) return "LP";
+  if (c.startsWith("moderately played")) return "MP";
+  if (c.startsWith("heavily played")) return "HP";
+  return null;
+}
+
 export default function ListingCard({
   item,
   sizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw",
@@ -44,17 +59,18 @@ export default function ListingCard({
         )}
 
         <div className="mt-auto flex items-baseline justify-between gap-2 pt-2">
-          <span className="font-bold text-green-400">£{item.price}</span>
+          <span className="shrink-0 font-bold text-green-400">£{item.price}</span>
 
           {item.itemType === "graded" && item.grade && (
-            <span className="shrink-0 text-xs text-zinc-400">
-              {item.grader?.split(" (")[0] ?? "Graded"} {item.grade}
+            <span className="min-w-0 truncate text-xs text-zinc-400">
+              {item.grader ? `${shortGrader(item.grader)} ` : ""}
+              {item.grade}
             </span>
           )}
 
           {item.itemType === "raw" && item.cardCondition && (
-            <span className="line-clamp-1 text-xs text-zinc-400">
-              {item.cardCondition}
+            <span className="min-w-0 truncate text-xs text-zinc-400">
+              {shortCondition(item.cardCondition) ?? item.cardCondition}
             </span>
           )}
 
