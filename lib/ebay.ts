@@ -39,6 +39,7 @@ export interface EbayListing {
   cardCondition: string | null;
   createdAt: string | null;
   freeShipping: boolean;
+  cardNumber: string | null;
 }
 
 // a detail tag on a listing, like "year: 2025" or "language: japanese".
@@ -188,6 +189,7 @@ async function getItemDetail(
       cardCondition: descriptor(descriptors, "Card Condition"),
       createdAt: item.itemCreationDate ?? null,
       freeShipping: item.shippingOptions?.[0]?.shippingCost?.value === "0.00",
+      cardNumber: aspect(aspects, "Card Number"),
     };
   } catch (e) {
     console.warn(`Skipping item ${itemId}:`, e);

@@ -52,6 +52,9 @@ export default function ListingCard({
       <div className="flex flex-1 flex-col gap-1 p-3">
         <h3 className="line-clamp-2 text-xs font-semibold text-white sm:text-sm">
           {item.cardName ?? item.title}
+          {item.cardNumber && (item.itemType === "graded" || item.itemType === "raw") && (
+            <span className="ml-1 font-normal text-zinc-500">{item.cardNumber}</span>
+          )}
         </h3>
 
         {item.set && (
