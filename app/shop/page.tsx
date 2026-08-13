@@ -53,7 +53,7 @@ export default async function Shop() {
   return (
     <main className="relative min-h-screen w-full bg-neutral-950">
 
-      {/* HERO */}
+      {/* HERO LAYER */}
       <section className="relative flex min-h-[60vh] w-full items-center justify-center overflow-hidden">
 
         {/* BACKGROUND LAYER */}
@@ -157,7 +157,7 @@ export default async function Shop() {
         </div>
       </section>
 
-      {/* EBAY CTA */}
+      {/* EBAY STORE LINK */}
       <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 text-center">
         <a
           href={EBAY_STORE_URL}
