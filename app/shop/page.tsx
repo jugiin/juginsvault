@@ -12,28 +12,24 @@ const CATEGORIES = [
     label: "Pokémon",
     imageSrc: "/tiles/pokemon.webp",
     imageAlt: "Pokémon card back",
-    glowClass: "shadow-yellow-400/30",
   },
   {
     href: "/one-piece",
     label: "One Piece",
     imageSrc: "/tiles/one-piece.webp",
     imageAlt: "One Piece card back",
-    glowClass: "shadow-red-500/30",
   },
   {
     href: "/comics",
     label: "Comics",
     imageSrc: "/tiles/comics.webp",
     imageAlt: "Comic book",
-    glowClass: "shadow-blue-400/30",
   },
   {
     href: "/other",
     label: "Other",
     imageSrc: "/tiles/other.webp",
     imageAlt: "Miscellaneous collectibles",
-    glowClass: "shadow-purple-400/30",
   },
 ];
 
