@@ -15,7 +15,6 @@ import {
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 
-// divisible by 2, 3 and 4 so the last row is never ragged at any breakpoint
 const PER_PAGE = 24;
 
 type SortOption = "newest" | "oldest" | "price-desc" | "price-asc";
