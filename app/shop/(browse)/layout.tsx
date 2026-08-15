@@ -1,4 +1,5 @@
 import ShopNav from "@/components/ShopNav";
+import BrowseBackground from "@/components/BrowseBackground";
 
 export default function BrowseLayout({
   children,
@@ -6,9 +7,10 @@ export default function BrowseLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen w-full bg-neutral-950">
+    <div className="relative min-h-screen w-full bg-neutral-950">
+      <BrowseBackground />
       <ShopNav />
-      {children}
+      <div className="relative z-10">{children}</div>
     </div>
   );
 }
