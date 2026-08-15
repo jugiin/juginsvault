@@ -1,5 +1,5 @@
 import { getListings, byGroup } from "@/lib/ebay";
-import ListingsGrid from "@/components/ListingsGrid";
+import ListingsGrid from "@/components/shop/ListingsGrid";
 
 export default async function PokemonPage() {
   const listings = byGroup(await getListings(), "pokemon");

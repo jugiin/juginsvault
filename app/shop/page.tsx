@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getListings, newest, type EbayListing } from "@/lib/ebay";
-import CategoryTile from "@/components/CategoryTile";
-import ListingCard from "@/components/ListingCard";
-import Aurora from "@/components/Aurora";
+import CategoryTile from "@/components/shop/CategoryTile";
+import ListingCard from "@/components/shop/ListingCard";
+import Aurora from "@/components/backgrounds/Aurora";
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 

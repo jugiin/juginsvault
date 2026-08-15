@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import LightRays from "@/components/LightRays";
+import LightRays from "@/components/backgrounds/LightRays";
 
 // one colour per category route, falling back to brand pink
 const COLORS: Record<string, string> = {

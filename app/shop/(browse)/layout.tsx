@@ -1,5 +1,5 @@
-import ShopNav from "@/components/ShopNav";
-import BrowseBackground from "@/components/BrowseBackground";
+import ShopNav from "@/components/shop/ShopNav";
+import BrowseBackground from "@/components/backgrounds/BrowseBackground";
 
 export default function BrowseLayout({
   children,

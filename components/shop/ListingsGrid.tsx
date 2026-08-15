@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { EbayListing, ItemType } from "@/lib/ebay";
-import ListingCard from "@/components/ListingCard";
+import ListingCard from "@/components/shop/ListingCard";
 
 const EBAY_STORE_URL = "https://www.ebay.co.uk/usr/juginsvault";
 

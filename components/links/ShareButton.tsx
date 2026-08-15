@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { TbShare2 } from "react-icons/tb";
 import { Button } from "@/components/ui/button";
-import ShareDialog from "@/components/ShareDialog";
+import ShareDialog from "@/components/links/ShareDialog";
 
 export default function ShareButton() {
   const [open, setOpen] = useState(false);

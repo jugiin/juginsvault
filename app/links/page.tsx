@@ -2,8 +2,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { links } from "@/lib/links";
 import { SiTwitch, SiYoutube, SiDiscord, SiTiktok, SiX } from "react-icons/si";
-import { GridScan } from '@/components/GridScan';
-import ShareButton from "@/components/ShareButton";
+import { GridScan } from '@/components/backgrounds/GridScan';
+import ShareButton from "@/components/links/ShareButton";
 
 const ICON_MAP = {
   SiTwitch,

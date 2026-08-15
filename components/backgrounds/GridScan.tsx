@@ -35,6 +35,16 @@ type GridScanProps = {
   style?: React.CSSProperties;
 };
 
+// requestPermission is iOS only and isn't in the standard DOM types.
+type DeviceOrientationEventIOS = {
+  requestPermission?: () => Promise<PermissionState>;
+};
+
+// luminanceMaterial isn't exposed on postprocessing's public BloomEffect type.
+type BloomInternals = {
+  luminanceMaterial: { threshold: number; smoothing: number };
+};
+
 const vert = `
 varying vec2 vUv;
 void main(){
@@ -327,7 +337,6 @@ export const GridScan: React.FC<GridScanProps> = ({
   className,
   style
 }) => {
-  
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -365,8 +374,7 @@ export const GridScan: React.FC<GridScanProps> = ({
     }
   };
 
-  // sensitivity removed (was only used for face-tracking smoothing/scale).
-  // Fixed defaults below give comparable mouse-parallax feel.
+  // how strongly the grid reacts to the cursor, scaled from the sensitivity prop
   const s = THREE.MathUtils.clamp(sensitivity, 0, 1);
   const skewScale = THREE.MathUtils.lerp(0.06, 0.2, s);
   const tiltScale = THREE.MathUtils.lerp(0.12, 0.3, s);
@@ -375,10 +383,17 @@ export const GridScan: React.FC<GridScanProps> = ({
   const yBoost = THREE.MathUtils.lerp(1.2, 1.6, s);
   const maxSpeed = Infinity;
 
+  // read live inside the render loop so changing them doesn't rebuild the scene
+  const liveRef = useRef({ skewScale, tiltScale, yawScale, smoothTime, yBoost, maxSpeed });
+  useEffect(() => {
+    liveRef.current = { skewScale, tiltScale, yawScale, smoothTime, yBoost, maxSpeed };
+  });
+
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     let leaveTimer: number | null = null;
+
     const onMove = (e: MouseEvent) => {
       if (leaveTimer) {
         clearTimeout(leaveTimer);
@@ -389,26 +404,26 @@ export const GridScan: React.FC<GridScanProps> = ({
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       lookTarget.current.set(nx, ny);
     };
+
     const onClick = async () => {
       const nowSec = performance.now() / 1000;
       if (scanOnClick) pushScan(nowSec);
-      if (
-        enableGyro &&
-        typeof window !== 'undefined' &&
-        (window as any).DeviceOrientationEvent &&
-        (DeviceOrientationEvent as any).requestPermission
-      ) {
+
+      const doe = window.DeviceOrientationEvent as unknown as DeviceOrientationEventIOS | undefined;
+      if (enableGyro && doe?.requestPermission) {
         try {
-          await (DeviceOrientationEvent as any).requestPermission();
+          await doe.requestPermission();
         } catch {}
       }
     };
+
     const onEnter = () => {
       if (leaveTimer) {
         clearTimeout(leaveTimer);
         leaveTimer = null;
       }
     };
+
     const onLeave = () => {
       if (leaveTimer) clearTimeout(leaveTimer);
       leaveTimer = window.setTimeout(
@@ -420,10 +435,12 @@ export const GridScan: React.FC<GridScanProps> = ({
         Math.max(0, snapBackDelay || 0)
       );
     };
+
     el.addEventListener('mousemove', onMove);
     el.addEventListener('mouseenter', onEnter);
     if (scanOnClick) el.addEventListener('click', onClick);
     el.addEventListener('mouseleave', onLeave);
+
     return () => {
       el.removeEventListener('mousemove', onMove);
       el.removeEventListener('mouseenter', onEnter);
@@ -489,9 +506,8 @@ export const GridScan: React.FC<GridScanProps> = ({
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
     scene.add(quad);
 
-    let composer: EffectComposer | null = null;
     if (enablePost) {
-      composer = new EffectComposer(renderer);
+      const composer = new EffectComposer(renderer);
       composerRef.current = composer;
       const renderPass = new RenderPass(scene, camera);
       composer.addPass(renderPass);
@@ -529,16 +545,18 @@ export const GridScan: React.FC<GridScanProps> = ({
       const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
 
+      const live = liveRef.current;
+
       lookCurrent.current.copy(
-        smoothDampVec2(lookCurrent.current, lookTarget.current, lookVel.current, smoothTime, maxSpeed, dt)
+        smoothDampVec2(lookCurrent.current, lookTarget.current, lookVel.current, live.smoothTime, live.maxSpeed, dt)
       );
 
       const tiltSm = smoothDampFloat(
         tiltCurrent.current,
         tiltTarget.current,
         { v: tiltVel.current },
-        smoothTime,
-        maxSpeed,
+        live.smoothTime,
+        live.maxSpeed,
         dt
       );
       tiltCurrent.current = tiltSm.value;
@@ -548,17 +566,20 @@ export const GridScan: React.FC<GridScanProps> = ({
         yawCurrent.current,
         yawTarget.current,
         { v: yawVel.current },
-        smoothTime,
-        maxSpeed,
+        live.smoothTime,
+        live.maxSpeed,
         dt
       );
       yawCurrent.current = yawSm.value;
       yawVel.current = yawSm.v;
 
-      const skew = new THREE.Vector2(lookCurrent.current.x * skewScale, -lookCurrent.current.y * yBoost * skewScale);
+      const skew = new THREE.Vector2(
+        lookCurrent.current.x * live.skewScale,
+        -lookCurrent.current.y * live.yBoost * live.skewScale
+      );
       material.uniforms.uSkew.value.set(skew.x, skew.y);
-      material.uniforms.uTilt.value = tiltCurrent.current * tiltScale;
-      material.uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent.current * yawScale, -0.6, 0.6);
+      material.uniforms.uTilt.value = tiltCurrent.current * live.tiltScale;
+      material.uniforms.uYaw.value = THREE.MathUtils.clamp(yawCurrent.current * live.yawScale, -0.6, 0.6);
 
       material.uniforms.iTime.value = now / 1000;
       renderer.clear(true, true, true);
@@ -584,17 +605,10 @@ export const GridScan: React.FC<GridScanProps> = ({
       renderer.forceContextLoss();
       container.removeChild(renderer.domElement);
     };
-  }, [
-    lineThickness,
-    linesColor,
-    scanColor,
-    scanOpacity,
-    gridScale,
-    lineStyle,
-    lineJitter,
-    scanDirection,
-    enablePost
-  ]);
+    // the scene is built once; every prop below is synced onto live uniforms
+    // by the effect that follows, so rebuilding here would only waste work
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enablePost]);
 
   useEffect(() => {
     const m = materialRef.current;
@@ -618,8 +632,9 @@ export const GridScan: React.FC<GridScanProps> = ({
     }
     if (bloomRef.current) {
       bloomRef.current.blendMode.opacity.value = Math.max(0, bloomIntensity);
-      (bloomRef.current as any).luminanceMaterial.threshold = bloomThreshold;
-      (bloomRef.current as any).luminanceMaterial.smoothing = bloomSmoothing;
+      const bloomInternals = bloomRef.current as unknown as BloomInternals;
+      bloomInternals.luminanceMaterial.threshold = bloomThreshold;
+      bloomInternals.luminanceMaterial.smoothing = bloomSmoothing;
     }
     if (chromaRef.current) {
       chromaRef.current.offset.set(chromaticAberration, chromaticAberration);
