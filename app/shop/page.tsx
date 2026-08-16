@@ -33,6 +33,21 @@ const CATEGORIES = [
   },
 ];
 
+const SELL_STEPS = [
+  {
+    title: "Tell us what you've got",
+    body: "A full list if you have one, or just a rough description. Either is fine.",
+  },
+  {
+    title: "We take a proper look",
+    body: "We'll ask for photos and appraise everything ourselves. Then we make you an offer.",
+  },
+  {
+    title: "Post it free, get paid",
+    body: "We cover your postage and pay as soon as everything arrives and is checked.",
+  },
+];
+
 export default async function Shop() {
   let listings: EbayListing[] = [];
   let error = false;
@@ -85,6 +100,47 @@ export default async function Shop() {
           >
             Browse all listings
           </Link>
+        </div>
+      </section>
+
+      {/* SELL */}
+      <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16">
+        <div className="rounded-2xl border border-white/10 bg-black/40 px-6 py-10 backdrop-blur-sm sm:px-10 sm:py-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              Got cards sitting in a drawer?
+            </h2>
+            <p className="mt-3 text-sm text-zinc-400 sm:text-base">
+              Skip the listing fees and postage costs. Tell us what
+              you&apos;ve got and we&apos;ll make you an offer.
+            </p>
+          </div>
+
+          <ol className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {SELL_STEPS.map((step, i) => (
+              <li key={step.title} className="flex flex-col items-center text-center">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-pink-400/40 text-sm font-bold text-pink-400">
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 font-semibold text-white">{step.title}</h3>
+                <p className="mt-2 text-sm text-zinc-400">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/sell"
+              className="inline-block rounded-xl bg-pink-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-pink-400"
+            >
+              Sell your cards
+            </Link>
+
+            <p className="mx-auto mt-4 max-w-sm text-xs text-zinc-500">
+              Not sure if you want to sell yet? No problem we&apos;ll appraise it for free.
+            </p>
+
+          </div>
         </div>
       </section>
 
