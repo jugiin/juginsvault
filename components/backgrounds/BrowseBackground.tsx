@@ -10,6 +10,7 @@ const COLORS: Record<string, string> = {
   "/comics": "#4d9fff",
   "/other": "#b47aff",
   "/all": "#f67afe",
+  "/sell": "#2ae859",
 };
 
 export default function BrowseBackground() {
