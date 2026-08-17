@@ -101,12 +101,18 @@ export default function SellForm() {
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
         <h1 className="text-3xl font-bold text-white sm:text-4xl">Got it</h1>
         <p className="mt-4 max-w-md text-zinc-400">
-          Thanks for getting in touch! I&apos;ll have a look at what you&apos;ve
+          Thanks for getting in touch! We&apos;ll have a look at what you&apos;ve
           got and contact you soon.
         </p>
         <Button
           className="mt-8"
           nativeButton={false}
+            onClick={() => {
+            setStatus("idle");
+            setName("");
+            setCards("");
+            setContact("");
+          }}
           render={<Link href="/">Back to the shop</Link>}
         />
       </div>
@@ -131,7 +137,7 @@ export default function SellForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pt-2 pb-10">
+    <div className="mx-auto w-full max-w-2xl px-4 pt-6 pb-10">
       <h1 className="text-3xl font-bold text-white sm:text-4xl">
         Get an offer
       </h1>
@@ -165,7 +171,7 @@ export default function SellForm() {
             value={name}
             maxLength={LIMITS.name.max}
             onChange={(e) => setName(e.target.value)}
-            placeholder="What should I call you?"
+            placeholder="What should we call you?"
             className="border-white/10 bg-black/40 text-white"
             suppressHydrationWarning
           />
@@ -203,7 +209,7 @@ export default function SellForm() {
         {/* contact */}
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact" className="text-white">
-            How can I reach you?
+            How can we reach you?
           </Label>
           <p className="text-sm text-zinc-400">
             Email, Discord, Instagram or X, whatever suits you.

@@ -73,6 +73,7 @@ export default function ShopNav() {
             alt=""
             width={22}
             height={22}
+            priority
             className="shrink-0"
           />
           <span className="hidden text-sm font-bold text-white sm:inline">
