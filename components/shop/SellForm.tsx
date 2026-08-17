@@ -16,6 +16,13 @@ const STORAGE_KEY = "juginsvault-sell-draft";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 
+const SELLING_POINTS = [
+  "Pokémon and One Piece singles",
+  "Graded cards from any grading company",
+  "Other TCGs, comics and collectibles",
+  "Single cards to full collections",
+];
+
 // pull back anything typed before the tab was closed
 function loadDraft(): { name: string; cards: string; contact: string } {
   if (typeof window === "undefined") {
@@ -36,7 +43,6 @@ function loadDraft(): { name: string; cards: string; contact: string } {
   }
   return { name: "", cards: "", contact: "" };
 }
-
 
 export default function SellForm() {
   const [draft] = useState(loadDraft);
@@ -125,20 +131,31 @@ export default function SellForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pt-4 pb-10">
+    <div className="mx-auto w-full max-w-2xl px-4 pt-2 pb-10">
       <h1 className="text-3xl font-bold text-white sm:text-4xl">
-        Sell your cards
+        Get an offer
       </h1>
-      <p className="mt-4 text-zinc-400">
-        Got cards, sealed product or comics you want to move? Tell me what
-        you&apos;ve got and I&apos;ll come back to you with an offer. I pay a
-        fair percentage of market value, depending on the card, its condition
-        and how easily it sells.
+      <p className="mt-2 text-zinc-400">
+        Tell us about your collection and we&apos;ll be in touch.
       </p>
+      <div className="mt-5 rounded-xl border border-white/10 bg-black/40 px-5 py-3">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+          What we buy
+        </h2>
 
-      <div className="mt-10 flex flex-col gap-8">
+        <ul className="mt-3 flex flex-col gap-1.5">
+          {SELLING_POINTS.map((point) => (
+            <li key={point} className="flex items-center gap-2 text-sm text-zinc-300">
+              <span className="text-pink-400">✓</span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-5">
         {/* name */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <Label htmlFor="name" className="text-white">
             Your name{" "}
             <span className="font-normal text-zinc-500">(optional)</span>
@@ -156,36 +173,18 @@ export default function SellForm() {
         </div>
 
         {/* description */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <Label htmlFor="cards" className="text-white">
             What are you selling?
           </Label>
-
-          <p className="text-sm text-zinc-400">
-            If you know exactly what you have, list the card name followed by
-            its set number:
-          </p>
-          <div className="border-l-2 border-pink-400/40 pl-4">
-            <p className="font-mono text-xs leading-relaxed text-zinc-500">
-              Charizard 004/102
-              <br />
-              Nami OP08-106
-              <br />
-              Gardevoir ex 348/190
-            </p>
-          </div>
-          <p className="text-sm text-zinc-400">
-            A rough description is fine too, something like &quot;2 binders of
-            vintage cards&quot; or &quot;job lot of marvel comics&quot;.
-          </p>
 
           <Textarea
             id="cards"
             value={cards}
             maxLength={LIMITS.cards.max}
             onChange={(e) => setCards(e.target.value)}
-            rows={8}
-            placeholder="List your cards, or describe what you've got..."
+            rows={5}
+            placeholder={`Charizard 004/102\nNami OP08-106\n\nor "2 binders of vintage cards"`}
             className="border-white/10 bg-black/40 text-white"
             suppressHydrationWarning
           />
@@ -202,7 +201,7 @@ export default function SellForm() {
         </div>
 
         {/* contact */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <Label htmlFor="contact" className="text-white">
             How can I reach you?
           </Label>
@@ -244,6 +243,11 @@ export default function SellForm() {
         >
           {status === "sending" ? "Sending..." : "Send it over"}
         </Button>
+
+        <p className="text-xs text-zinc-500">
+          We pay a fair percentage of market value, depending on the card, its
+          condition and how easily it sells.
+        </p>
       </div>
     </div>
   );
